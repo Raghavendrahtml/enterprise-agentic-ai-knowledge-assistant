@@ -1,0 +1,302 @@
+{
+  "summary": {
+    "documents": 12,
+    "chunks": 25,
+    "multi_chunk_documents": 5,
+    "questions": 40,
+    "source_hits_at_4": 36,
+    "source_hit_rate_at_4": 0.9,
+    "source_hit_rate_at_1": 0.875,
+    "source_mrr_at_4": 0.8812,
+    "expected_phrase_in_source_excerpt": 25,
+    "expected_phrase_in_mock_answer_and_excerpt": 22,
+    "role_filtered_queries": 80,
+    "forbidden_citations": 0,
+    "median_local_http_ms": 19.45,
+    "p95_local_http_ms": 33.63,
+    "mode": "local TestClient; hash embeddings and deterministic mock responses",
+    "note": "Synthetic benchmark; phrase checks do not measure general answer accuracy."
+  },
+  "cases": [
+    {
+      "question": "How quickly must a severity-one alert be acknowledged?",
+      "expected_source": "sample:incident_response.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "When should the incident owner schedule a post-incident review?",
+      "expected_source": "sample:incident_response.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "How many remote days are allowed each week?",
+      "expected_source": "sample:remote_work_policy.txt",
+      "rank": null,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "What are the core collaboration hours for remote work?",
+      "expected_source": "sample:remote_work_policy.txt",
+      "rank": 4,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "Who can read restricted information?",
+      "expected_source": "sample:security_policy.txt",
+      "rank": null,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "How is enterprise information classified?",
+      "expected_source": "sample:security_policy.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What training must a new employee complete before requesting access?",
+      "expected_source": "sample:employee_onboarding.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "When should a new hire enroll in multi-factor authentication?",
+      "expected_source": "sample:employee_onboarding.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "When must a business travel reimbursement request be submitted?",
+      "expected_source": "sample:travel_expenses.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What receipts are required for expenses?",
+      "expected_source": "sample:travel_expenses.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What approvals and regression tests must a production release have?",
+      "expected_source": "sample:release_process.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "When should the release owner initiate a rollback?",
+      "expected_source": "sample:release_process.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "Where should an employee report a broken company device?",
+      "expected_source": "sample:it_support.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What should I do when my company device is lost?",
+      "expected_source": "sample:it_support.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "How long are restricted operational records retained after closure?",
+      "expected_source": "sample:data_retention.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What happens when a legal hold suspends deletion?",
+      "expected_source": "sample:data_retention.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "How frequently should customer impact be updated during an incident?",
+      "expected_source": "sample:incident_response.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "Who must approve international remote work before travel?",
+      "expected_source": "sample:remote_work_policy.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "Which team approves an internal access request submitted by a manager?",
+      "expected_source": "sample:employee_onboarding.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "Are personal travel expenses reimbursable?",
+      "expected_source": "sample:travel_expenses.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "What should a staged software rollout include?",
+      "expected_source": "sample:release_process.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What non-sensitive diagnostic information should a service desk report include?",
+      "expected_source": "sample:it_support.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "Who approves removal of restricted records?",
+      "expected_source": "sample:data_retention.txt",
+      "rank": null,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "What should the assistant do when retrieved evidence is insufficient?",
+      "expected_source": "sample:security_policy.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What is the acknowledgement deadline for a priority-two production alert?",
+      "expected_source": "benchmark:observability_playbook.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "How long are high-resolution service metrics retained?",
+      "expected_source": "benchmark:observability_playbook.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "How frequently must service owners review reliability dashboards?",
+      "expected_source": "benchmark:observability_playbook.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What must weekly service reliability reports include?",
+      "expected_source": "benchmark:observability_playbook.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "At what yearly software contract amount is finance director approval required?",
+      "expected_source": "benchmark:vendor_procurement.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "Who approves exceptions to vendor risk assessments?",
+      "expected_source": "benchmark:vendor_procurement.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "What must the service owner confirm before production use of a supplier?",
+      "expected_source": "benchmark:vendor_procurement.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "When does the procurement renewal review begin?",
+      "expected_source": "benchmark:vendor_procurement.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "When should the primary continuity bridge be opened?",
+      "expected_source": "benchmark:business_continuity.txt",
+      "rank": 1,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "What is the target recovery time for the order-processing service?",
+      "expected_source": "benchmark:business_continuity.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "Who reviews restoration evidence before the service is available?",
+      "expected_source": "benchmark:business_continuity.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "How often does the tabletop continuity exercise take place?",
+      "expected_source": "benchmark:business_continuity.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "Which HTTP status indicates successful resource creation?",
+      "expected_source": "benchmark:api_integration.txt",
+      "rank": null,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
+    },
+    {
+      "question": "What is the maximum supported collection page size?",
+      "expected_source": "benchmark:api_integration.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "What is the maximum retry count for transient service failures?",
+      "expected_source": "benchmark:api_integration.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    },
+    {
+      "question": "How long is a deprecated public endpoint normally supported after notice?",
+      "expected_source": "benchmark:api_integration.txt",
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
+    }
+  ]
+}

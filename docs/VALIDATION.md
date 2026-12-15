@@ -39,3 +39,42 @@ To run the optional smoke test locally, install the browser extra with
 `pip install -e ".[dev,browser]"`, run `python -m playwright install chromium`,
 start the demo app on port 8000 with the default development configuration, and
 run `python scripts/smoke_ui.py` against a fresh demo database.
+
+## Version 2.1 validation and extended development benchmark
+
+Local lint and formatting checks passed. The expanded Python suite passed **18 tests**
+with **94% application line coverage**; the additional test verifies the OpenAI answer
+adapter's messages and citation context using a mocked client, not live inference.
+
+The second corpus adds four longer fictional handbooks to the eight original documents.
+The actual FastAPI API is exercised through TestClient with isolated SQLite/ChromaDB
+storage, hash embeddings and the mock answer provider. All 40 labeled cases are
+published in `benchmarks/extended_cases.json`; the corpus is publicly reproducible.
+
+| Metric | Measured result |
+|---|---:|
+| Corpus | 12 documents, 25 chunks; 5 multi-chunk documents |
+| Source Hit@4 | 36/40 (90%) |
+| Source Hit@1 | 35/40 (87.5%) |
+| Source MRR@4 | 0.8812 |
+| Evidence phrase in expected source citation excerpt | 25/40 (62.5%) |
+| Evidence phrase in mock answer and source excerpt | 22/40 (55%) |
+| Viewer or analyst filtered API questions | 80 |
+| Forbidden citations | 0 |
+| Median local request latency | 19.45 ms |
+| p95 local request latency | 33.63 ms |
+
+The exact-match phrase checks are strict literal evidence checks, not an answer-quality
+judge or a measure of semantic correctness. Latency includes local TestClient HTTP handling,
+SQL access and retrieval, not a production network or external model. See
+[per-question results](extended-benchmark-results.json).
+
+```bash
+python scripts/evaluate_extended.py
+```
+
+The CI workflow includes an extended evaluation artifact and a separate Docker/PostgreSQL
+job that installs Chromium, performs real browser interactions, captures screenshots,
+and runs live HTTP checks. Actual completion status is available under GitHub Actions.
+The optional provider check requires an explicitly supplied key and explicit paid-call flag;
+it is not run in CI.

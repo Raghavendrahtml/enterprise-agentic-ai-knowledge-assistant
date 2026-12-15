@@ -1,0 +1,202 @@
+[
+  {
+    "question": "How quickly must a severity-one alert be acknowledged?",
+    "source": "sample:incident_response.txt",
+    "evidence": "within five minutes"
+  },
+  {
+    "question": "When should the incident owner schedule a post-incident review?",
+    "source": "sample:incident_response.txt",
+    "evidence": "within five business days"
+  },
+  {
+    "question": "How many remote days are allowed each week?",
+    "source": "sample:remote_work_policy.txt",
+    "evidence": "three days per week"
+  },
+  {
+    "question": "What are the core collaboration hours for remote work?",
+    "source": "sample:remote_work_policy.txt",
+    "evidence": "10:00 AM to 3:00 PM"
+  },
+  {
+    "question": "Who can read restricted information?",
+    "source": "sample:security_policy.txt",
+    "evidence": "only to administrators"
+  },
+  {
+    "question": "How is enterprise information classified?",
+    "source": "sample:security_policy.txt",
+    "evidence": "public, internal, or restricted"
+  },
+  {
+    "question": "What training must a new employee complete before requesting access?",
+    "source": "sample:employee_onboarding.txt",
+    "evidence": "mandatory security training"
+  },
+  {
+    "question": "When should a new hire enroll in multi-factor authentication?",
+    "source": "sample:employee_onboarding.txt",
+    "evidence": "during the first week"
+  },
+  {
+    "question": "When must a business travel reimbursement request be submitted?",
+    "source": "sample:travel_expenses.txt",
+    "evidence": "within thirty days"
+  },
+  {
+    "question": "What receipts are required for expenses?",
+    "source": "sample:travel_expenses.txt",
+    "evidence": "itemized receipts"
+  },
+  {
+    "question": "What approvals and regression tests must a production release have?",
+    "source": "sample:release_process.txt",
+    "evidence": "automated regression tests"
+  },
+  {
+    "question": "When should the release owner initiate a rollback?",
+    "source": "sample:release_process.txt",
+    "evidence": "exceed the error budget"
+  },
+  {
+    "question": "Where should an employee report a broken company device?",
+    "source": "sample:it_support.txt",
+    "evidence": "service desk portal"
+  },
+  {
+    "question": "What should I do when my company device is lost?",
+    "source": "sample:it_support.txt",
+    "evidence": "contact the service desk immediately"
+  },
+  {
+    "question": "How long are restricted operational records retained after closure?",
+    "source": "sample:data_retention.txt",
+    "evidence": "ninety days after closure"
+  },
+  {
+    "question": "What happens when a legal hold suspends deletion?",
+    "source": "sample:data_retention.txt",
+    "evidence": "suspends ordinary deletion"
+  },
+  {
+    "question": "How frequently should customer impact be updated during an incident?",
+    "source": "sample:incident_response.txt",
+    "evidence": "every fifteen minutes"
+  },
+  {
+    "question": "Who must approve international remote work before travel?",
+    "source": "sample:remote_work_policy.txt",
+    "evidence": "Human Resources and Information Security"
+  },
+  {
+    "question": "Which team approves an internal access request submitted by a manager?",
+    "source": "sample:employee_onboarding.txt",
+    "evidence": "internal service desk"
+  },
+  {
+    "question": "Are personal travel expenses reimbursable?",
+    "source": "sample:travel_expenses.txt",
+    "evidence": "Personal expenses are not reimbursable"
+  },
+  {
+    "question": "What should a staged software rollout include?",
+    "source": "sample:release_process.txt",
+    "evidence": "documented rollback plan"
+  },
+  {
+    "question": "What non-sensitive diagnostic information should a service desk report include?",
+    "source": "sample:it_support.txt",
+    "evidence": "relevant non-sensitive error logs"
+  },
+  {
+    "question": "Who approves removal of restricted records?",
+    "source": "sample:data_retention.txt",
+    "evidence": "administrator reviews retention eligibility and approves removal"
+  },
+  {
+    "question": "What should the assistant do when retrieved evidence is insufficient?",
+    "source": "sample:security_policy.txt",
+    "evidence": "cannot answer from the available knowledge base"
+  },
+  {
+    "question": "What is the acknowledgement deadline for a priority-two production alert?",
+    "source": "benchmark:observability_playbook.txt",
+    "evidence": "within fifteen minutes"
+  },
+  {
+    "question": "How long are high-resolution service metrics retained?",
+    "source": "benchmark:observability_playbook.txt",
+    "evidence": "for thirty days"
+  },
+  {
+    "question": "How frequently must service owners review reliability dashboards?",
+    "source": "benchmark:observability_playbook.txt",
+    "evidence": "once per month"
+  },
+  {
+    "question": "What must weekly service reliability reports include?",
+    "source": "benchmark:observability_playbook.txt",
+    "evidence": "remaining error budget"
+  },
+  {
+    "question": "At what yearly software contract amount is finance director approval required?",
+    "source": "benchmark:vendor_procurement.txt",
+    "evidence": "over twenty-five thousand dollars"
+  },
+  {
+    "question": "Who approves exceptions to vendor risk assessments?",
+    "source": "benchmark:vendor_procurement.txt",
+    "evidence": "security director"
+  },
+  {
+    "question": "What must the service owner confirm before production use of a supplier?",
+    "source": "benchmark:vendor_procurement.txt",
+    "evidence": "supplier's support contact"
+  },
+  {
+    "question": "When does the procurement renewal review begin?",
+    "source": "benchmark:vendor_procurement.txt",
+    "evidence": "ninety days before contract expiration"
+  },
+  {
+    "question": "When should the primary continuity bridge be opened?",
+    "source": "benchmark:business_continuity.txt",
+    "evidence": "within thirty minutes"
+  },
+  {
+    "question": "What is the target recovery time for the order-processing service?",
+    "source": "benchmark:business_continuity.txt",
+    "evidence": "four hours"
+  },
+  {
+    "question": "Who reviews restoration evidence before the service is available?",
+    "source": "benchmark:business_continuity.txt",
+    "evidence": "second team member"
+  },
+  {
+    "question": "How often does the tabletop continuity exercise take place?",
+    "source": "benchmark:business_continuity.txt",
+    "evidence": "twice per year"
+  },
+  {
+    "question": "Which HTTP status indicates successful resource creation?",
+    "source": "benchmark:api_integration.txt",
+    "evidence": "status code 201"
+  },
+  {
+    "question": "What is the maximum supported collection page size?",
+    "source": "benchmark:api_integration.txt",
+    "evidence": "two hundred records"
+  },
+  {
+    "question": "What is the maximum retry count for transient service failures?",
+    "source": "benchmark:api_integration.txt",
+    "evidence": "three attempts"
+  },
+  {
+    "question": "How long is a deprecated public endpoint normally supported after notice?",
+    "source": "benchmark:api_integration.txt",
+    "evidence": "at least six months"
+  }
+]

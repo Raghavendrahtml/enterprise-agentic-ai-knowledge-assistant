@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 - 2026-12-15
+
+- Redesigned portfolio README, added engineering design and demo walkthrough.
+- Added extended 40-question API benchmark with multi-chunk corpus, evidence checks and local latency.
+- Added browser screenshot and live HTTP checks to a Docker/PostgreSQL CI job.
+- Added optional live OpenAI sanity check and mocked generation adapter test.
+
 ## 2.0.0 - 2026-12-15
 
 - Restored the original assistant and added a responsive browser workspace for queries,

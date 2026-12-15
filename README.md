@@ -1,31 +1,68 @@
 # Enterprise Agentic AI Knowledge Assistant
 
-An access-aware, document-grounded AI assistant built with **Python, FastAPI, LangGraph,
-LangChain, ChromaDB, SQLAlchemy, and optional OpenAI providers**. It includes a responsive
-web interface, a document ingestion pipeline, role-scoped retrieval, citations, conversation
-history, and auditable API operations.
+**Access-aware retrieval-augmented generation (RAG) for searching internal policies, runbooks and operational documentation.**
 
-Designed and developed as an independent AI software engineering portfolio project by
-Raghavendra Huliyurdurga Mallesha.
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-agent%20workflow-242938)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20search-F2A900)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+[![CI](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Demo status:** The default experience is a fully local, deterministic RAG prototype.
-> Use the included synthetic documents only. Optional OpenAI calls and the Docker/PostgreSQL
-> configuration have not been live-validated in this release. The browser dashboard
-> is included, but its browser smoke test could not be run in the build environment. This is not a hardened
-> production deployment.
+Portfolio project by **Raghavendra Huliyurdurga Mallesha**.
 
-## Demo
+**18 passing automated tests · 94% Python line coverage · 40-question extended evaluation**
 
-The web dashboard provides document search and upload, cited question answering,
-and role-aware audit inspection.
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Evaluation](#evaluation) · [API](#rest-api) · [Design notes](docs/DESIGN.md)
 
-### Run locally (Python 3.11–3.13; tested with Python 3.12)
+## Business problem
 
-Clone or extract the source, then open a terminal at the project root.
+Employees frequently spend time searching scattered internal policies, operational runbooks and
+technical documentation. A general-purpose chatbot can produce unsupported answers or surface
+documents an employee should not see. This assistant addresses that problem by searching approved
+knowledge, grounding responses in cited passages, and enforcing document-level permissions **before
+retrieval**. Administrators can manage the knowledge base and inspect operational audit events.
 
-**Windows PowerShell**
+## What the assistant does
+
+| Capability | Implementation |
+|---|---|
+| Knowledge ingestion | Multipart file upload or JSON; parsing, SHA-256 deduplication, overlapping chunks |
+| Agent workflow | Seven LangGraph processing nodes; route to knowledge search, catalog or guardrail refusal |
+| Evidence retrieval | ChromaDB cosine search with role-aware metadata filters and configurable top-k |
+| Answer generation | Offline deterministic excerpts, or optional OpenAI generation and semantic embeddings |
+| Access control | Server-resolved API-key identity; viewer, analyst and administrator roles |
+| Web workspace | Document upload, question answering, expandable source citations, audit events, responsive layout |
+| Persistence | SQLAlchemy with SQLite for local demo or PostgreSQL through Docker Compose |
+| Engineering quality | Automated tests, CI, reproducible labeled evaluation, browser/API smoke scripts |
+
+## Demonstration
+
+The responsive dashboard is served by the actual FastAPI backend, not a static mockup.
+It lets an administrator load synthetic company documents, ask a question, expand citations,
+inspect audit activity and switch to a viewer to demonstrate restricted visibility.
+
+**Example interaction:** An employee asks *“How many remote days are allowed each week?”*.
+The response retrieves the fictional Remote Work Policy, which states that employees may
+work remotely up to three days per week with manager approval. Selecting a citation reveals
+the underlying policy excerpt.
+
+See the [latest CI run and demo artifacts](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/ci.yml)
+and the [walkthrough](docs/DEMO.md). Browser screenshots are produced by the browser smoke test,
+not fabricated. No public backend deployment is currently available.
+
+## Quick start
+
+The default is a local, no-cost demo with synthetic documents, deterministic lexical
+embeddings and excerpt-based answer generation. It does **not** need an OpenAI key,
+a model download, PostgreSQL or Docker. Python 3.11–3.13 is specified; Python 3.12 is tested.
+
+### Windows PowerShell
 
 ```powershell
+git clone https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant.git
+cd enterprise-agentic-ai-knowledge-assistant
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
@@ -33,9 +70,11 @@ Copy-Item .env.example .env
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-**macOS / Linux**
+### macOS / Linux
 
 ```bash
+git clone https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant.git
+cd enterprise-agentic-ai-knowledge-assistant
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
@@ -44,113 +83,142 @@ python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 1. Open [http://localhost:8000](http://localhost:8000).
-2. Choose **Administrator**, then **Load sample documents**. Eight fictional policies
-   will be ingested (public, internal, and restricted).
-3. Ask **How many remote days are allowed each week?** Open the citation to examine
-   the evidence. In mock mode the answer includes retrieved excerpts rather than
-   invoking a paid generative model.
-4. Disconnect, choose **Viewer**, and list the available sources. Only the public
-   documents should be visible. The administrator can upload new documents and view
-   audit events.
+2. Select **Administrator** and **Load sample documents**.
+3. Ask **How many remote days are allowed each week?** Expand a citation.
+4. Inspect **View audit events**, then disconnect and select **Viewer**.
+5. List available sources to verify that only public documents are visible.
 
 Interactive Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs).
+Use only the included synthetic data with the public demo keys.
 
-No OpenAI key, model download, PostgreSQL instance, or Docker installation is needed
-for the basic local demo. The development-only API keys are documented in
-`.env.example`; never put confidential information into this configuration.
+### Docker / PostgreSQL
 
-### Command-line example
+Copy `.env.example` to `.env` and run:
 
-With the server running, in a second activated terminal:
+```bash
+docker compose up --build
+```
+
+This starts the FastAPI service and PostgreSQL. ChromaDB persists in a named volume.
+The API is exposed on loopback port 8000, and PostgreSQL is private to the Compose
+network. The fixed Compose database password is a demonstration-only value; do not
+use it for a real deployment. Run the HTTP smoke test against the running service:
+
+```bash
+python scripts/smoke_http.py
+```
+
+## How it works
+
+```mermaid
+flowchart TD
+    UI[Browser workspace or API client] --> API[FastAPI]
+    API --> Identity[Resolve authenticated identity and role]
+    Identity --> Actions{Request type}
+    Actions -->|Admin ingestion| Parse[Parse and SHA-256 deduplicate]
+    Parse --> Split[Split with overlap]
+    Split --> Embed[Embedding provider]
+    Embed --> V[(ChromaDB vectors + access metadata)]
+    Parse --> DB[(SQL metadata, history, audit)]
+    Actions -->|Question| Guard[1 · Guardrail]
+    Guard -->|Blocked| Refuse[6 · Refuse]
+    Guard -->|Allowed| Route[2 · Select tool]
+    Route -->|Search| Search[3 · Role-filtered retrieval]
+    Route -->|Catalog| Catalog[4 · Accessible sources]
+    Search -.-> V
+    Catalog -.-> V
+    Search --> Answer[5 · Evidence-grounded answer or abstention]
+    Answer --> Final[7 · Finalize]
+    Catalog --> Final
+    Refuse --> Final
+    Final --> DB
+    Final --> API
+    API --> UI
+```
+
+**Ingestion:** extract text from UTF-8 text, Markdown, CSV, JSON, logs and text-extractable
+PDFs; detect duplicate content; split into configurable 800-character chunks with 120-character
+overlap; index embeddings and access tags. Metadata and audit events live in the SQL database.
+
+**Querying:** resolve a server-side principal from the API key, then invoke LangGraph.
+The rule-based router selects search, catalog or a refusal. Search passes access filters
+into ChromaDB, applies a minimum similarity threshold and sends only retrieved evidence to
+the answer provider. If no evidence passes the threshold, the assistant abstains.
+
+**Persistence:** save the query, citations count, route and latency. Conversation history
+is isolated by authenticated subject and role. Each request returns a unique ID for tracing.
+
+See [engineering design](docs/DESIGN.md) for the sequence diagram, database entities, design
+trade-offs, testing approach and security boundaries.
+
+## Authorization
+
+| Role | Public | Internal | Restricted | Upload / audit |
+|---|:---:|:---:|:---:|:---:|
+| Viewer | Yes | — | — | — |
+| Analyst | Yes | Yes | — | — |
+| Admin | Yes | Yes | Yes | Yes |
+
+Keys are mapped to roles on the server; clients cannot upgrade permissions through an
+`X-Role` header. A mismatched legacy header returns HTTP 403. The public local keys
+`demo-viewer-key`, `demo-analyst-key` and `demo-admin-key` work only for the synthetic demo.
+Production configuration rejects them and requires unique keys of at least 32 characters.
+See [SECURITY.md](SECURITY.md).
+
+## Evaluation
+
+**Reproducible measurements, not claimed production accuracy.** Both benchmarks use hash
+embeddings, deterministic mock answers and fictional documents.
+
+| Metric | Baseline retrieval | Extended end-to-end API benchmark |
+|---|---:|---:|
+| Documents / questions | 8 / 16 | 12 / 40 |
+| Indexed chunks | — | 25 |
+| Source Hit@4 | 16/16 (100%) | 36/40 (90%) |
+| Source Hit@1 | 13/16 (81.25%) | 35/40 (87.5%) |
+| Source MRR@4 | 0.906 | 0.8812 |
+| Role-filtered queries | 32 | 80 |
+| Forbidden chunks / citations | 0 | 0 |
+
+The longer benchmark includes five multi-chunk documents. The expected evidence phrase appeared
+in the cited source excerpt in **25/40** cases and in both the mock answer and source excerpt in
+**22/40** cases. Median local TestClient request latency was **19.45 ms** and p95 **33.63 ms**
+(one run; hardware-dependent, not a network or production latency claim).
+
+The gap between source retrieval and phrase presence matters: finding the correct source
+does not guarantee the answer has surfaced the relevant passage. These labeled development
+cases include straightforward and longer-document questions; they are not an independent
+holdout or a generated-answer accuracy benchmark.
+
+```bash
+python -m pytest --cov=app --cov-report=term-missing
+python scripts/evaluate.py
+python scripts/evaluate_extended.py
+```
+
+See [validation report](docs/VALIDATION.md) and [per-question extended results](docs/extended-benchmark-results.json).
+Tests and benchmarks use isolated temporary databases, never the demo database.
+
+## REST API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Operational status |
+| GET | `/v1/me` | Authenticated identity and role |
+| POST | `/v1/documents` | Admin JSON ingestion |
+| POST | `/v1/documents/upload` | Admin multipart upload |
+| GET | `/v1/documents` | Role-filtered document list |
+| POST | `/v1/query` | Questions with cited answers |
+| GET | `/v1/audit` | Admin audit events |
+
+Seed the knowledge base before querying:
 
 ```bash
 python scripts/seed_documents.py
 python scripts/demo_query.py
-python scripts/evaluate.py
-python -m pytest --cov=app --cov-report=term-missing
 ```
 
-The evaluation and tests initialize separate temporary databases and do not modify
-the application's documents.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    UI[Browser dashboard] --> API[FastAPI]
-    Client[API client] --> API
-    API --> Auth[Server-mapped API key and identity]
-    Auth --> Ingest[Document ingestion]
-    Ingest --> Parse[File parsing and SHA-256 duplicate check]
-    Parse --> Split[LangChain chunking]
-    Split --> V[(ChromaDB vector index)]
-    Auth --> Graph[LangGraph workflow]
-    Graph --> Guard[Guardrail check]
-    Guard -->|blocked| Refuse[Refusal]
-    Guard -->|allowed| Route[Rule-based tool router]
-    Route -->|source catalog| Catalog[Authorized sources]
-    Route -->|knowledge search| Search[Role-filtered retrieval]
-    Search --> V
-    V --> Answer[Mock or optional OpenAI answer]
-    Answer --> API
-    Catalog --> API
-    Refuse --> API
-    API --> DB[(SQLite or PostgreSQL metadata, history, audit)]
-```
-
-- **Ingestion:** UTF-8 text, Markdown, CSV, JSON, logs and text-extractable PDFs;
-  SHA-256 duplicate detection; configurable 800-character chunks with 120-character
-  overlap; metadata tagging; rollback handling.
-- **RAG:** 384-dimensional deterministic lexical embeddings, cosine similarity and
-  top-k retrieval; optional OpenAI embeddings with model-specific index isolation.
-  The local embeddings are not learned semantic embeddings.
-- **Agent workflow:** seven LangGraph nodes (guardrail, select_tool, retrieve,
-  catalog, answer, refuse, finalize). Routing is rule-based rather than autonomous
-  multi-agent reasoning. An unanswered question does not invoke the LLM when evidence
-  is insufficient.
-- **Persistence:** relational tables for knowledge documents, query runs and audit
-  events; conversation history isolated by authenticated subject and role.
-- **Web UI:** same-origin static HTML, CSS and JavaScript served by FastAPI. All
-  displayed knowledge and citations come from the live API; credentials remain in
-  page memory and are cleared on disconnect.
-
-## Authorization model
-
-The API key is mapped to a configured server-side identity and role. Clients cannot
-upgrade permissions using an X-Role header. A mismatched legacy header returns 403.
-
-| Role | Public | Internal | Restricted | Ingest / audit |
-|---|---|---|---|---|
-| Viewer | Yes | No | No | No |
-| Analyst | Yes | Yes | No | No |
-| Admin | Yes | Yes | Yes | Yes |
-
-For local development, the demonstration keys are public: `demo-viewer-key`,
-`demo-analyst-key`, and `demo-admin-key`. Production configuration rejects these
-keys and requires unique keys of at least 32 characters. Configure `APP_USERS`
-as a JSON object of subject identifiers, keys, and assigned roles. Store real values
-in a local environment file or a secret manager; never commit them.
-
-**Limitations:** This is API-key-based identity, not an enterprise OIDC system.
-The simple pattern-based prompt guardrails are not a comprehensive defense against
-adversarial inputs. Audit records are not immutable, and the application stores
-conversation content. A real deployment needs TLS, OIDC/JWT, rate limiting,
-document scanning, secrets management, retention policies, immutable audit logging,
-and a security assessment. See [SECURITY.md](SECURITY.md).
-
-## REST API
-
-| Method | Endpoint | Access |
-|---|---|---|
-| GET | `/health` | Operational status |
-| GET | `/v1/me` | Authenticated identity and role |
-| POST | `/v1/documents` | Admin: JSON ingestion |
-| POST | `/v1/documents/upload` | Admin: multipart upload |
-| GET | `/v1/documents` | Role-filtered metadata |
-| POST | `/v1/query` | Role-filtered query and citations |
-| GET | `/v1/audit` | Admin: recent audit activity |
-
-Example (local synthetic data only):
+Example API request (local synthetic demo):
 
 ```bash
 curl http://localhost:8000/v1/query \
@@ -159,34 +227,13 @@ curl http://localhost:8000/v1/query \
   -d '{"question":"How many remote days are allowed each week?","conversation_id":"demo"}'
 ```
 
-The result includes answer text, route, selected tool, citations, query latency,
-request ID, and similarity-based score. Scores are not calibrated answer confidence.
+The response includes the answer, route, selected tool, citations, request ID, latency and
+retrieval-based score. The score is not a calibrated answer-confidence probability.
 
-## Evaluation results
+## Optional semantic embedding and OpenAI answer generation
 
-The following results were measured locally on December 15, 2026, using Python 3.12
-with hash embeddings and the mock LLM:
-
-| Check | Result |
-|---|---:|
-| Automated Python tests | 17 passed |
-| Application line coverage | 93% |
-| Synthetic documents | 8 |
-| Labeled retrieval questions | 16 |
-| Hit rate at 4 | 100% (16/16) |
-| Hit rate at 1 | 81.25% (13/16) |
-| MRR at 4 | 0.906 |
-| Forbidden retrieval chunks in 32 viewer/analyst queries | 0 |
-
-These are **retrieval-only, small synthetic dataset** results, not production
-accuracy or generated-answer accuracy. The benchmark is repeatable with
-`python scripts/evaluate.py`. Coverage concerns Python application lines; it
-does not measure frontend or external model calls. See [docs/VALIDATION.md](docs/VALIDATION.md).
-
-## Optional OpenAI mode
-
-To explicitly enable paid external calls, set `OPENAI_API_KEY` in the ignored
-local `.env`, then set:
+Set an actual `OPENAI_API_KEY` securely in your ignored local `.env` or shell environment.
+Enable optional providers:
 
 ```dotenv
 LLM_PROVIDER=openai
@@ -195,41 +242,46 @@ OPENAI_EMBEDDING_MODEL=text-embedding-3-small
 OPENAI_MODEL=gpt-4.1-mini
 ```
 
-Re-index documents into the new model-specific collection using **a new relational
-database** (duplicate protection is per relational database). OpenAI calls transmit
-question and retrieved text to the selected external model provider; use only
-authorized information. The adapter reconstruction is covered by a mocked unit test,
-not a real external inference test.
-
-## Docker configuration (optional, unvalidated here)
-
-Copy `.env.example` to `.env`, then run:
+Re-index documents into the model-specific collection using a new relational database to
+avoid duplicate protection against the existing corpus. External requests transmit questions
+and retrieved context; only send information you have permission to share. Paid requests are
+not part of automated CI. To explicitly validate both provider adapters using one fictional
+example, set your key securely in the shell, then run:
 
 ```bash
-docker compose up --build
+python scripts/check_openai.py --allow-paid-api
 ```
 
-The app is exposed only on host loopback port 8000; PostgreSQL is private to the
-Compose network. The fixed Compose database password is for this network-isolated
-synthetic-data demonstration only. Version 2 uses a new schema and collection naming
-scheme. If reusing data from v1, back it up and migrate it separately; do not delete
-existing data. The local SQLite default has a new filename.
-
-## Project layout
+## Project structure
 
 ```text
 app/
-  agent/        LangGraph state, workflow, guardrails
-  api/          FastAPI routes
-  rag/          Chunking, embeddings, vector search
-  services/     Document parsing, ingestion, LLM, query service
-  storage/      Relational data models
-  static/       Web interface and synthetic sample dataset
-sample_data/    Eight fictional enterprise documents
-scripts/        Seed, demo query, retrieval evaluation
-tests/          Unit and API integration tests
-docs/           Validation report
-.github/        Continuous integration workflow
+  agent/        LangGraph workflow, state and guardrails
+  api/          FastAPI endpoints
+  rag/          Document chunking, embeddings, ChromaDB
+  services/     Parsing, ingestion, LLM and query orchestration
+  storage/      SQLAlchemy schema and session management
+  static/       Responsive dashboard and synthetic policies
+benchmarks/     Longer fictional documents and labeled questions
+docs/           Design, demo walkthrough and validation evidence
+sample_data/    Eight short fictional enterprise policies
+scripts/        Seed, query, evaluation, browser and API smoke tests
+tests/          Python unit and integration tests
+.github/        Reproducible GitHub Actions CI workflow
 ```
 
-License: MIT. Contributions and security reporting: see CONTRIBUTING.md and SECURITY.md.
+## Scope and roadmap
+
+This is a portfolio reference implementation, not a hardened enterprise deployment.
+The default generator returns deterministic excerpts rather than using a generative model,
+and lexical embeddings are not learned semantic embeddings. Rule-based tool selection
+is not autonomous multi-agent reasoning. Live paid inference requires a user-supplied key
+and has not been validated here. The CI badge and workflow runs show actual completed job
+status; do not interpret workflow configuration alone as proof of deployment.
+
+Next steps: semantic-model comparison on a held-out dataset, citation passage ranking,
+larger-corpus/load tests, OIDC/JWT, rate limiting, document scanning, immutable audit logging,
+observability and production deployment with secure secrets and authorized data.
+
+MIT licensed. See [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md) and
+[CHANGELOG.md](CHANGELOG.md).
