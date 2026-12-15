@@ -85,3 +85,14 @@ job that installs Chromium, performs real browser interactions, captures screens
 and runs live HTTP checks. Actual completion status is available under GitHub Actions.
 The optional provider check requires an explicitly supplied key and explicit paid-call flag;
 it is not run in CI.
+
+## Verified GitHub Actions integration run
+
+[CI run #3](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/runs/49671503594)
+completed successfully on the corrected application commit `924b3fb`. Both jobs passed:
+Python installation, lint, tests, baseline and extended benchmark; Docker build, PostgreSQL
+startup, real Playwright browser interactions, live HTTP API smoke, screenshot artifact upload,
+and disposable container cleanup. The [six screenshots](DEMO.md#actual-browser-test-screenshots)
+were downloaded directly from that run and are committed unmodified. An earlier workflow
+failed on the demo citation, exposing a lexical similarity issue that was resolved and
+revalidated on the corrected commit. Live external OpenAI inference remains untested.

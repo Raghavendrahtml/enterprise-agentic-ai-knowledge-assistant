@@ -26,11 +26,14 @@
 The extended corpus is intentionally more challenging than the baseline. Its results
 are not calibrated model accuracy or proof of enterprise scalability.
 
+## Integration validation
+
+- Both CI jobs passed; Docker/PostgreSQL, real browser interactions and live HTTP smoke succeeded.
+- See [demo screenshots](docs/DEMO.md#actual-browser-test-screenshots).
+
 ## Remaining validation and production work
 
 - Live OpenAI provider check requires a securely configured key and explicit paid-call authorization.
-- Docker/PostgreSQL and browser validation: see the actual CI job status and artifacts.
-  A working local Chromium binary and Docker engine were unavailable in this build environment.
 - No publicly deployed backend, real customer-document evaluation or security certification.
 - Production hardening: OIDC, rate limiting, TLS, document scanning, immutable audit,
   retention, observability, load tests and a security assessment.

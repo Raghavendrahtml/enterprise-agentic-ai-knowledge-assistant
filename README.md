@@ -39,6 +39,10 @@ retrieval**. Administrators can manage the knowledge base and inspect operationa
 
 ## Demonstration
 
+![Actual dashboard running in GitHub Actions with a cited policy answer](docs/demo/dashboard.png)
+
+*Captured from the real browser end-to-end test against Docker/PostgreSQL, using fictional policies.*
+
 The responsive dashboard is served by the actual FastAPI backend, not a static mockup.
 It lets an administrator load synthetic company documents, ask a question, expand citations,
 inspect audit activity and switch to a viewer to demonstrate restricted visibility.
@@ -48,9 +52,10 @@ The response retrieves the fictional Remote Work Policy, which states that emplo
 work remotely up to three days per week with manager approval. Selecting a citation reveals
 the underlying policy excerpt. [Actual local API example](docs/demo/api-example.json).
 
-See the [latest CI run and demo artifacts](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/ci.yml)
-and the [walkthrough](docs/DEMO.md). Browser screenshots are produced by the browser smoke test,
-not fabricated. No public backend deployment is currently available.
+[Viewer access](docs/demo/viewer.png) · [Audit events](docs/demo/audit.png) · [Guardrail refusal](docs/demo/guardrail.png) · [Mobile view](docs/demo/mobile.png) · [Swagger API](docs/demo/swagger.png).
+
+See the [passing CI validation run](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/runs/49671503594)
+and [full walkthrough](docs/DEMO.md). No public backend deployment is currently available.
 
 ## Quick start
 
@@ -169,6 +174,10 @@ Production configuration rejects them and requires unique keys of at least 32 ch
 See [SECURITY.md](SECURITY.md).
 
 ## Evaluation
+
+**CI validation:** Both the test/benchmark and Docker/PostgreSQL browser/API jobs passed in
+[run #3](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/runs/49671503594).
+The six screenshots are captured directly from that run.
 
 **Reproducible measurements, not claimed production accuracy.** Both benchmarks use hash
 embeddings, deterministic mock answers and fictional documents.
