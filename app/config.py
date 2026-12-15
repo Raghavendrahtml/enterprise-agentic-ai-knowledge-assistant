@@ -1,6 +1,8 @@
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -41,9 +43,12 @@ class Settings(BaseSettings):
 
     embedding_provider: Literal["hash", "openai"] = "hash"
     openai_embedding_model: str = "text-embedding-3-small"
-    llm_provider: Literal["mock", "openai"] = "mock"
+    llm_provider: Literal["mock", "openai", "ollama"] = "mock"
     openai_api_key: SecretStr | None = None
     openai_model: str = "gpt-4.1-mini"
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen2.5:1.5b"
+    ollama_timeout_seconds: float = Field(default=180, ge=10, le=600)
 
     top_k: int = Field(default=4, ge=1, le=20)
     chunk_size: int = Field(default=800, ge=200, le=4000)
@@ -65,9 +70,36 @@ class Settings(BaseSettings):
             len(key) < 32 or key.startswith(("demo-", "change-me")) for key in keys
         ):
             raise ValueError("Production requires unique, randomly generated API keys")
+        if self.llm_provider == "ollama" and self.embedding_provider != "hash":
+            raise ValueError("Free Ollama mode requires EMBEDDING_PROVIDER=hash")
         if self.embedding_provider == "openai" or self.llm_provider == "openai":
             if not self.openai_api_key or not self.openai_api_key.get_secret_value():
                 raise ValueError("OPENAI_API_KEY is required for OpenAI providers")
+        if self.llm_provider == "ollama":
+            url = urlsplit(self.ollama_base_url)
+            if (
+                url.scheme != "http"
+                or url.hostname not in {"127.0.0.1", "localhost", "::1"}
+                or url.username is not None
+                or url.password is not None
+                or url.path not in {"", "/"}
+                or url.query
+                or url.fragment
+            ):
+                raise ValueError("OLLAMA_BASE_URL must be a local loopback HTTP origin")
+            try:
+                port = url.port
+            except ValueError as exc:
+                raise ValueError("OLLAMA_BASE_URL must specify a valid port") from exc
+            if port is None:
+                raise ValueError("OLLAMA_BASE_URL must specify the local server port")
+            if (
+                not re.fullmatch(
+                    r"[A-Za-z0-9][A-Za-z0-9_.-]*(?::[A-Za-z0-9][A-Za-z0-9_.-]*)?", self.ollama_model
+                )
+                or "cloud" in self.ollama_model.lower()
+            ):
+                raise ValueError("OLLAMA_MODEL must name a local model, not a cloud model")
         return self
 
 

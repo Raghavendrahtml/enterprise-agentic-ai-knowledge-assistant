@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 - 2026-12-15
+
+- Added free local Ollama generation via the loopback chat API; default mock and optional OpenAI remain.
+- Added cloud-model rejection, bounded local requests, provider failure HTTP 503, and local-only documentation.
+- Added mocked adapter/error tests and a CPU-only real local LLM validation workflow.
+- Verified 33 passing local automated tests and 94% line coverage.
+
 ## 2.1.0 - 2026-12-15
 
 - Redesigned portfolio README, added engineering design and demo walkthrough.

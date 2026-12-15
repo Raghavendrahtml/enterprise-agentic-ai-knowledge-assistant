@@ -31,8 +31,10 @@ async function checkHealth() {
     $("status").textContent = health.status === "ok" ? "Service online" : health.status;
     $("mode").textContent = health.llm_provider === "mock"
       ? "Offline demo · deterministic answers from retrieved evidence"
-      : `Model provider: ${health.llm_provider}`;
-    demoMode = health.environment === "development" && health.llm_provider === "mock";
+      : health.llm_provider === "ollama"
+        ? "Local Ollama · no paid API required"
+        : `Model provider: ${health.llm_provider}`;
+    demoMode = health.environment === "development" && ["mock", "ollama"].includes(health.llm_provider);
     $("demo").hidden = !demoMode;
   } catch (error) {
     $("status").textContent = "Service unavailable";
