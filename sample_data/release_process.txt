@@ -1,0 +1,9 @@
+Software Release Process
+
+Every production release requires a reviewed pull request, a passing CI pipeline,
+automated regression tests, and an approved release checklist. A staged rollout
+must include monitoring and a documented rollback plan.
+
+A release owner verifies service health after deployment. If health checks exceed
+the error budget, the release owner pauses the rollout and initiates the rollback
+procedure.

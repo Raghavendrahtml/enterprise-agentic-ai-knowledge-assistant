@@ -1,0 +1,37 @@
+services:
+  api:
+    build: .
+    container_name: enterprise-knowledge-api
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://knowledge:knowledge@postgres:5432/knowledge
+      CHROMA_PATH: /data/chroma
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - chroma_data:/data/chroma
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: enterprise-knowledge-postgres
+    environment:
+      POSTGRES_DB: knowledge
+      POSTGRES_USER: knowledge
+      POSTGRES_PASSWORD: knowledge
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowledge -d knowledge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+  postgres_data:

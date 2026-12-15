@@ -1,0 +1,21 @@
+# Changelog
+
+## 2.0.0 - 2026-12-15
+
+- Restored the original assistant and added a responsive browser workspace for queries,
+  evidence citations, document upload, role switching and audit inspection.
+- Replaced client-selected roles with server-mapped identities and keys.
+- Isolated conversation history by identity and role.
+- Added role-filtered document listing and an authenticated identity endpoint.
+- Fixed OpenAI embedding configuration reconstruction without persisting secrets;
+  isolate collections by embedding provider and model.
+- Added a new SQLite default, bounded file reads, safer input validation and CI tests.
+- Expanded the synthetic corpus from 3 to 8 documents and the benchmark from 3 to
+  16 labeled questions.
+- Verified 17 Python tests and 93% line coverage in offline mode.
+
+## 1.0.0 - 2026-07-20
+
+- Added FastAPI ingestion, file upload, query, health, document-list and audit APIs.
+- Added the LangGraph workflow, ChromaDB retrieval, PostgreSQL/SQLite models,
+  Docker configuration, evaluation scripts and unit/integration tests.

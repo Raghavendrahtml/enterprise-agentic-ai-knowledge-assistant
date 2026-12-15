@@ -1,0 +1,14 @@
+Enterprise Data Security Policy
+
+All enterprise information is classified as public, internal, or restricted. Public
+information may be accessed by any authenticated employee. Internal information is
+available to analysts and administrators. Restricted information is available only to
+administrators with a documented business purpose.
+
+API credentials, encryption keys, passwords, private keys, and access tokens must never
+be included in chat responses, logs, source documents, or client-side applications.
+Security-relevant access attempts must be written to an immutable audit trail.
+
+Knowledge assistant answers must be grounded in approved source documents. When the
+retrieved evidence is insufficient, the assistant must state that it cannot answer from
+the available knowledge base rather than inventing information.

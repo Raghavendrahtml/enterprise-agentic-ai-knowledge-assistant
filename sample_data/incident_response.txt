@@ -1,0 +1,10 @@
+Incident Response Runbook
+
+For a severity-one production incident, the on-call engineer must acknowledge the alert
+within five minutes, open an incident channel, identify an incident commander, and begin
+a written timeline. Customer impact, affected services, and known mitigations should be
+updated every fifteen minutes until service is restored.
+
+After recovery, the incident owner schedules a blameless post-incident review within five
+business days. The report must include the root cause, contributing factors, detection
+gaps, corrective actions, owners, and target completion dates.

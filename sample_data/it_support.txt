@@ -1,0 +1,8 @@
+IT Support Guide
+
+Use the service desk portal to report a broken company-managed device, request
+software installation, or report connectivity problems. Include the affected
+device, a description of the problem, and any relevant non-sensitive error logs.
+
+For a lost company device, contact the service desk immediately so IT can disable
+the device and begin the lost-device procedure. Never include passwords in tickets.

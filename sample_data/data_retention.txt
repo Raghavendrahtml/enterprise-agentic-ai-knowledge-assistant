@@ -1,0 +1,8 @@
+Restricted Data Retention Policy
+
+Restricted operational records must be retained for ninety days after closure
+unless a documented legal hold applies. An administrator reviews retention
+eligibility and approves removal through the controlled data lifecycle workflow.
+
+A legal hold suspends ordinary deletion until the legal team authorizes release.
+Retention decisions and disposal approval are logged for audit purposes.

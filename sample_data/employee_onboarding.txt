@@ -1,0 +1,8 @@
+Employee Onboarding Guide
+
+New employees complete identity verification and mandatory security training before
+requesting access to internal tools. Managers submit the access request and approve
+the least-privilege role through the internal service desk.
+
+A new hire should receive a company-managed laptop, enroll in multi-factor
+authentication, and complete the onboarding checklist during the first week.

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Knowledge Assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-icon" aria-hidden="true">K</span><div><h1>Enterprise Knowledge</h1><p>Document-grounded AI assistant</p></div></div><span class="status" id="status" aria-live="polite">Connecting…</span></header>
+<main>
+<section class="login card" id="login">
+<h2>Connect to your knowledge base</h2>
+<p>Enter an API key to access the documents your role is permitted to see.</p>
+<form id="login-form"><label for="key">API key</label><div class="inline"><input id="key" name="key" type="password" autocomplete="off" required placeholder="Your API key"><button type="submit">Connect</button></div></form>
+<div class="demo" id="demo" hidden><p>Local demo · synthetic documents only</p><div class="actions"><button data-demo="viewer" class="secondary">Viewer</button><button data-demo="analyst" class="secondary">Analyst</button><button data-demo="admin" class="secondary">Administrator</button></div></div>
+<p id="login-error" role="alert" class="error"></p>
+</section>
+<section class="workspace" id="workspace" hidden>
+<aside class="sidebar card">
+<div class="heading"><h2>Knowledge base</h2><span class="pill" id="role"></span></div>
+<p id="identity" class="muted"></p>
+<div id="documents" class="documents" aria-live="polite"></div>
+<div id="admin" hidden>
+<h3>Upload document</h3>
+<form id="upload-form">
+<label for="file">File</label><input id="file" type="file" name="file" accept=".pdf,.txt,.md,.csv,.json,.log" required>
+<label for="access">Access level</label><select id="access" name="access_level"><option value="public">Public</option><option value="internal" selected>Internal</option><option value="restricted">Restricted</option></select>
+<button type="submit">Upload</button>
+</form>
+<button id="seed" class="secondary full" hidden>Load sample documents</button>
+<button id="audit" class="secondary full">View audit events</button>
+</div>
+<p id="sidebar-error" role="alert" class="error"></p>
+<button class="secondary full" id="logout">Disconnect</button>
+</aside>
+<section class="conversation card">
+<div class="heading"><div><h2>Ask your documents</h2><p class="muted" id="mode"></p></div><button class="secondary" id="reset">New chat</button></div>
+<div id="messages" class="messages" aria-live="polite">
+<div class="empty"><h3>Find answers in your knowledge base</h3><p>Ask a question, discover accessible sources, and inspect the cited passages.</p><div class="suggestions"><button class="secondary" data-question="How many remote days are allowed?">Remote work policy</button><button class="secondary" data-question="What documents are available?">List available sources</button></div></div>
+</div>
+<form class="composer" id="query-form"><label for="question" class="sr-only">Question</label><textarea id="question" placeholder="Ask a question about your documents…" maxlength="2000" required minlength="3" rows="2"></textarea><button type="submit" id="send">Ask</button></form>
+<p class="muted small">Verify important answers against cited sources. Retrieval scores are not calibrated probabilities.</p>
+</section>
+<dialog id="audit-dialog"><div class="heading"><h2>Recent audit activity</h2><button class="secondary" id="close-audit">Close</button></div><div id="audit-entries"></div></dialog>
+</section>
+</main>
+<footer>Enterprise Agentic AI Knowledge Assistant · Local portfolio demo</footer>
+</body>
+</html>

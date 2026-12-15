@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Data Retention",
+    "source": "sample:data_retention.txt",
+    "content": "Restricted Data Retention Policy\n\nRestricted operational records must be retained for ninety days after closure\nunless a documented legal hold applies. An administrator reviews retention\neligibility and approves removal through the controlled data lifecycle workflow.\n\nA legal hold suspends ordinary deletion until the legal team authorizes release.\nRetention decisions and disposal approval are logged for audit purposes.\n",
+    "access_level": "restricted",
+    "tags": [
+      "demo"
+    ]
+  },
+  {
+    "title": "Employee Onboarding",
+    "source": "sample:employee_onboarding.txt",
+    "content": "Employee Onboarding Guide\n\nNew employees complete identity verification and mandatory security training before\nrequesting access to internal tools. Managers submit the access request and approve\nthe least-privilege role through the internal service desk.\n\nA new hire should receive a company-managed laptop, enroll in multi-factor\nauthentication, and complete the onboarding checklist during the first week.\n",
+    "access_level": "internal",
+    "tags": [
+      "demo"
+    ]
+  },
+  {
+    "title": "Incident Response",
+    "source": "sample:incident_response.txt",
+    "content": "Incident Response Runbook\n\nFor a severity-one production incident, the on-call engineer must acknowledge the alert\nwithin five minutes, open an incident channel, identify an incident commander, and begin\na written timeline. Customer impact, affected services, and known mitigations should be\nupdated every fifteen minutes until service is restored.\n\nAfter recovery, the incident owner schedules a blameless post-incident review within five\nbusiness days. The report must include the root cause, contributing factors, detection\ngaps, corrective actions, owners, and target completion dates.\n",
+    "access_level": "internal",
+    "tags": [
+      "demo"
+    ]
+  },
+  {
+    "title": "It Support",
+    "source": "sample:it_support.txt",
+    "content": "IT Support Guide\n\nUse the service desk portal to report a broken company-managed device, request\nsoftware installation, or report connectivity problems. Include the affected\ndevice, a description of the problem, and any relevant non-sensitive error logs.\n\nFor a lost company device, contact the service desk immediately so IT can disable\nthe device and begin the lost-device procedure. Never include passwords in tickets.\n",
+    "access_level": "public",
+    "tags": [
+      "demo"
+    ]
+  },
+  {
+    "title": "Release Process",
+    "source": "sample:release_process.txt",
+    "content": "Software Release Process\n\nEvery production release requires a reviewed pull request, a passing CI pipeline,\nautomated regression tests, and an approved release checklist. A staged rollout\nmust include monitoring and a documented rollback plan.\n\nA release owner verifies service health after deployment. If health checks exceed\nthe error budget, the release owner pauses the rollout and initiates the rollback\nprocedure.\n",
+    "access_level": "internal",
+    "tags": [
+      "demo"
+    ]
+  },
+  {
+    "title": "Remote Work Policy",
+    "source": "sample:remote_work_policy.txt",
+    "content": "Remote Work Policy\n\nEmployees may work remotely up to three days per week with manager approval. Core\ncollaboration hours are 10:00 AM to 3:00 PM in the employee's assigned time zone.\nEmployees must use company-managed devices, connect through the approved VPN, and follow\nall information-security policies while working outside a company office.\n\nRestricted customer information may not be printed or stored on personal devices.\nInternational remote work requires written approval from Human Resources and Information\nSecurity before travel begins.\n",
+    "access_level": "public",
+    "tags": [
+      "demo"
+    ]
+  },
+  {
+    "title": "Security Policy",
+    "source": "sample:security_policy.txt",
+    "content": "Enterprise Data Security Policy\n\nAll enterprise information is classified as public, internal, or restricted. Public\ninformation may be accessed by any authenticated employee. Internal information is\navailable to analysts and administrators. Restricted information is available only to\nadministrators with a documented business purpose.\n\nAPI credentials, encryption keys, passwords, private keys, and access tokens must never\nbe included in chat responses, logs, source documents, or client-side applications.\nSecurity-relevant access attempts must be written to an immutable audit trail.\n\nKnowledge assistant answers must be grounded in approved source documents. When the\nretrieved evidence is insufficient, the assistant must state that it cannot answer from\nthe available knowledge base rather than inventing information.\n",
+    "access_level": "internal",
+    "tags": [
+      "demo"
+    ]
+  },
+  {
+    "title": "Travel Expenses",
+    "source": "sample:travel_expenses.txt",
+    "content": "Travel and Expense Policy\n\nEmployees must obtain written manager approval before booking business travel.\nReimbursement requests must be submitted within thirty days of the trip, with\nitemized receipts and the business purpose for each expense.\n\nPersonal expenses are not reimbursable. Expense submissions are reviewed by Finance\nand any incomplete claims are returned to the employee for correction.\n",
+    "access_level": "internal",
+    "tags": [
+      "demo"
+    ]
+  }
+]
