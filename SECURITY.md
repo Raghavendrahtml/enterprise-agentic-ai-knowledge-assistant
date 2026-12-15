@@ -19,10 +19,3 @@ This is a local portfolio demonstration, not a production-ready security product
 
 Report suspected vulnerabilities privately to the repository owner rather than opening
 a public issue containing exploit details or sensitive information.
-
-## Local Ollama provider
-
-Only loopback HTTP origins are accepted; cloud model names and remote registries are
-rejected. Turn off cloud features in the Ollama runtime itself and never expose its
-unauthenticated server to the internet. The app has no automatic hosted-model fallback.
-Local inference does not guarantee prompt-injection resistance or factual correctness.

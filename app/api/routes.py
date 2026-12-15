@@ -20,7 +20,6 @@ from app.schemas import (
 from app.security import Principal, require_admin, require_principal
 from app.services.documents import DocumentService
 from app.services.file_parser import parse_uploaded_document
-from app.services.llm import LLMUnavailableError
 from app.services.queries import QueryService
 from app.storage.database import AuditEvent, get_db
 
@@ -154,10 +153,7 @@ def query_knowledge_base(
     principal: CurrentPrincipal,
     service: Annotated[QueryService, Depends(get_query_service)],
 ) -> QueryResponse:
-    try:
-        return service.run(db, payload, principal)
-    except LLMUnavailableError as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from None
+    return service.run(db, payload, principal)
 
 
 @router.get("/v1/audit", response_model=list[AuditEventResponse], tags=["Audit"])

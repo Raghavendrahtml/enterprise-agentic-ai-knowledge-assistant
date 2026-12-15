@@ -8,15 +8,11 @@
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20search-F2A900)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 [![CI](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/ci.yml)
-[![Local LLM validation](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/local-llm.yml/badge.svg)](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/local-llm.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Portfolio project by **Raghavendra Huliyurdurga Mallesha**.
 
-**Free real LLM option:** run a small downloaded model locally through Ollama with no paid API key.
-The model-free demo remains the default. [Local LLM setup](docs/OLLAMA.md).
-
-**33 passing automated tests · 94% Python line coverage · 40-question extended evaluation**
+**19 passing automated tests · 94% Python line coverage · 40-question extended evaluation**
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Evaluation](#evaluation) · [API](#rest-api) · [Design notes](docs/DESIGN.md)
 
@@ -35,7 +31,7 @@ retrieval**. Administrators can manage the knowledge base and inspect operationa
 | Knowledge ingestion | Multipart file upload or JSON; parsing, SHA-256 deduplication, overlapping chunks |
 | Agent workflow | Seven LangGraph processing nodes; route to knowledge search, catalog or guardrail refusal |
 | Evidence retrieval | ChromaDB cosine search with normalized lexical embeddings, role-aware filters and configurable top-k |
-| Answer generation | Offline deterministic excerpts, free local Ollama generation, or optional OpenAI generation and semantic embeddings |
+| Answer generation | Offline deterministic excerpts, or optional OpenAI generation and semantic embeddings |
 | Access control | Server-resolved API-key identity; viewer, analyst and administrator roles |
 | Web workspace | Document upload, question answering, expandable source citations, audit events, responsive layout |
 | Persistence | SQLAlchemy with SQLite for local demo or PostgreSQL through Docker Compose |
@@ -251,31 +247,6 @@ curl http://localhost:8000/v1/query \
 The response includes the answer, route, selected tool, citations, request ID, latency and
 retrieval-based score. The score is not a calibrated answer-confidence probability.
 
-## Free local LLM with Ollama
-
-For real generative inference without paid API calls, install Ollama from the official
-[Windows download](https://ollama.com/download/windows) and disable its cloud features
-(`OLLAMA_NO_CLOUD=1` on the Ollama server). Download the small local model:
-
-```bash
-ollama pull qwen2.5:1.5b
-```
-
-Update your ignored local `.env`:
-
-```dotenv
-LLM_PROVIDER=ollama
-EMBEDDING_PROVIDER=hash
-OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=qwen2.5:1.5b
-```
-
-Run the native FastAPI app as shown in Quick start. For a real local provider smoke
-test on isolated fictional data, run `python scripts/check_ollama.py`.
-The model adapter uses loopback only, no inherited proxy or redirect, and no automatic
-fallback to a paid model. A disconnected runtime receives HTTP 503. Keep the Ollama
-port local; the app does not expose it. See [full setup and limitations](docs/OLLAMA.md).
-
 ## Optional semantic embedding and OpenAI answer generation
 
 Set an actual `OPENAI_API_KEY` securely in your ignored local `.env` or shell environment.
@@ -321,7 +292,7 @@ tests/          Python unit and integration tests
 This is a portfolio reference implementation, not a hardened enterprise deployment.
 The default generator returns deterministic excerpts rather than using a generative model,
 and lexical embeddings are not learned semantic embeddings. Rule-based tool selection
-is not autonomous multi-agent reasoning. Live paid inference is entirely optional and requires a user-supplied key
+is not autonomous multi-agent reasoning. Live paid inference requires a user-supplied key
 and has not been validated here. The CI badge and workflow runs show actual completed job
 status; do not interpret workflow configuration alone as proof of deployment.
 

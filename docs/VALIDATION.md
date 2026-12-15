@@ -96,15 +96,3 @@ and disposable container cleanup. The [six screenshots](DEMO.md#actual-browser-t
 were downloaded directly from that run and are committed unmodified. An earlier workflow
 failed on the demo citation, exposing a lexical similarity issue that was resolved and
 revalidated on the corrected commit. Live external OpenAI inference remains untested.
-
-## Version 2.2 local Ollama integration
-
-Local automated test suite: **33 passing tests, 94% application line coverage**;
-Ruff lint/format and JavaScript syntax checks passed. The additional tests mock
-the Ollama HTTP response and verify the evidence prompt, loopback-only origin,
-cloud and paid embedding configuration rejection, sanitized timeout/model errors,
-no model request without evidence and HTTP 503 on provider failure. These local
-unit tests do not prove real model inference. The separate
-[Local LLM validation workflow](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/local-llm.yml)
-uses a downloaded Qwen 2.5 1.5B model on a standard CPU-only runner with cloud
-features disabled and checks a synthetic end-to-end RAG answer.
