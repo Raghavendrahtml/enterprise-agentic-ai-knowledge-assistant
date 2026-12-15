@@ -12,7 +12,7 @@
 
 Portfolio project by **Raghavendra Huliyurdurga Mallesha**.
 
-**18 passing automated tests · 94% Python line coverage · 40-question extended evaluation**
+**19 passing automated tests · 94% Python line coverage · 40-question extended evaluation**
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Evaluation](#evaluation) · [API](#rest-api) · [Design notes](docs/DESIGN.md)
 
@@ -30,7 +30,7 @@ retrieval**. Administrators can manage the knowledge base and inspect operationa
 |---|---|
 | Knowledge ingestion | Multipart file upload or JSON; parsing, SHA-256 deduplication, overlapping chunks |
 | Agent workflow | Seven LangGraph processing nodes; route to knowledge search, catalog or guardrail refusal |
-| Evidence retrieval | ChromaDB cosine search with role-aware metadata filters and configurable top-k |
+| Evidence retrieval | ChromaDB cosine search with normalized lexical embeddings, role-aware filters and configurable top-k |
 | Answer generation | Offline deterministic excerpts, or optional OpenAI generation and semantic embeddings |
 | Access control | Server-resolved API-key identity; viewer, analyst and administrator roles |
 | Web workspace | Document upload, question answering, expandable source citations, audit events, responsive layout |
@@ -46,7 +46,7 @@ inspect audit activity and switch to a viewer to demonstrate restricted visibili
 **Example interaction:** An employee asks *“How many remote days are allowed each week?”*.
 The response retrieves the fictional Remote Work Policy, which states that employees may
 work remotely up to three days per week with manager approval. Selecting a citation reveals
-the underlying policy excerpt.
+the underlying policy excerpt. [Actual local API example](docs/demo/api-example.json).
 
 See the [latest CI run and demo artifacts](https://github.com/Raghavendrahtml/enterprise-agentic-ai-knowledge-assistant/actions/workflows/ci.yml)
 and the [walkthrough](docs/DEMO.md). Browser screenshots are produced by the browser smoke test,
@@ -96,12 +96,15 @@ Use only the included synthetic data with the public demo keys.
 Copy `.env.example` to `.env` and run:
 
 ```bash
-docker compose up --build
+docker compose -p knowledge-v21 up --build
 ```
 
 This starts the FastAPI service and PostgreSQL. ChromaDB persists in a named volume.
 The API is exposed on loopback port 8000, and PostgreSQL is private to the Compose
-network. The fixed Compose database password is a demonstration-only value; do not
+network. Version 2.1 updates the hash embedding algorithm and uses a new default SQLite
+database and vector collection. For existing installations, preserve existing data, stop
+the old Compose project and re-ingest authorized documents into a fresh database and new
+collection; do not delete old volumes. The fixed Compose database password is a demonstration-only value; do not
 use it for a real deployment. Run the HTTP smoke test against the running service:
 
 ```bash
@@ -138,7 +141,7 @@ flowchart TD
 
 **Ingestion:** extract text from UTF-8 text, Markdown, CSV, JSON, logs and text-extractable
 PDFs; detect duplicate content; split into configurable 800-character chunks with 120-character
-overlap; index embeddings and access tags. Metadata and audit events live in the SQL database.
+overlap; index 768-dimensional normalized lexical embeddings and access tags. Metadata and audit events live in the SQL database.
 
 **Querying:** resolve a server-side principal from the API key, then invoke LangGraph.
 The rule-based router selects search, catalog or a refusal. Search passes access filters
@@ -174,16 +177,21 @@ embeddings, deterministic mock answers and fictional documents.
 |---|---:|---:|
 | Documents / questions | 8 / 16 | 12 / 40 |
 | Indexed chunks | — | 25 |
-| Source Hit@4 | 16/16 (100%) | 36/40 (90%) |
-| Source Hit@1 | 13/16 (81.25%) | 35/40 (87.5%) |
-| Source MRR@4 | 0.906 | 0.8812 |
+| Source Hit@4 | 16/16 (100%) | 39/40 (97.5%) |
+| Source Hit@1 | 16/16 (100%) | 39/40 (97.5%) |
+| Source MRR@4 | 1.000 | 0.975 |
 | Role-filtered queries | 32 | 80 |
 | Forbidden chunks / citations | 0 | 0 |
 
 The longer benchmark includes five multi-chunk documents. The expected evidence phrase appeared
-in the cited source excerpt in **25/40** cases and in both the mock answer and source excerpt in
-**22/40** cases. Median local TestClient request latency was **19.45 ms** and p95 **33.63 ms**
+in the cited source excerpt in **28/40** cases and in both the mock answer and source excerpt in
+**24/40** cases. Median local TestClient request latency was **20.19 ms** and p95 **31.10 ms**
 (one run; hardware-dependent, not a network or production latency claim).
+
+The first extended run with the earlier hash implementation scored 36/40 (90%) at top four;
+normalizing common function words and simple word forms and increasing vectors from 384 to
+768 dimensions improved the same development cases to 39/40 (97.5%). This is an iterative
+development comparison, not an independent model-selection test.
 
 The gap between source retrieval and phrase presence matters: finding the correct source
 does not guarantee the answer has surfaced the relevant passage. These labeled development

@@ -1,0 +1,22 @@
+{
+  "example": {
+    "answer": "Based on the enterprise knowledge base, the most relevant information for 'How many remote days are allowed each week?' is:\n\n[1] Remote Work Policy Employees may work remotely up to three days per week with manager approval. Core collaboration hours are 10:00 AM to 3:00 PM in the employee's assigned time zone. Employees must use company-managed devices, connect through the approved V...",
+    "confidence": 0.2,
+    "route": "grounded_answer",
+    "selected_tool": "knowledge_search",
+    "conversation_id": null,
+    "citations": [
+      {
+        "index": 1,
+        "document_id": "409441f9-0c07-420f-be6d-a80c05c9bbe2",
+        "title": "Remote Work Policy",
+        "source": "sample:remote_work_policy.txt",
+        "excerpt": "Remote Work Policy\n\nEmployees may work remotely up to three days per week with manager approval. Core\ncollaboration hours are 10:00 AM to 3:00 PM in the employee's assigned time zone.\nEmployees must use company-managed devices, connect through the approved VPN, and follow\nall information-security po...",
+        "score": 0.2
+      }
+    ],
+    "request_id": "25aed100-af27-4753-9e98-828d7346544f",
+    "latency_ms": 31.3,
+    "guardrail_flags": []
+  }
+}

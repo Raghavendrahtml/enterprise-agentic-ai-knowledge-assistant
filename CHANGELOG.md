@@ -6,6 +6,9 @@
 - Added extended 40-question API benchmark with multi-chunk corpus, evidence checks and local latency.
 - Added browser screenshot and live HTTP checks to a Docker/PostgreSQL CI job.
 - Added optional live OpenAI sanity check and mocked generation adapter test.
+- Normalized the lexical embeddings with 768 dimensions and versioned the collection and
+  demo database; improved the extended development source Hit@4 from 90% to 97.5%.
+- Validated 19 Python tests, 94% coverage, and live local HTTP smoke.
 
 ## 2.0.0 - 2026-12-15
 

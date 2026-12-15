@@ -42,7 +42,7 @@ class VectorStore:
             settings=ChromaSettings(anonymized_telemetry=False),
         )
         model = (
-            "hash-v1" if settings.embedding_provider == "hash" else settings.openai_embedding_model
+            "hash-v2" if settings.embedding_provider == "hash" else settings.openai_embedding_model
         )
         suffix = sha256(f"{settings.embedding_provider}:{model}".encode()).hexdigest()[:12]
         self.collection: Collection = self.client.get_or_create_collection(

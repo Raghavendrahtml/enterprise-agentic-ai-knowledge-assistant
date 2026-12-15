@@ -66,7 +66,7 @@ recovery from a crash between stores. Schema changes require a migration strateg
 |---|---|---|
 | LangGraph | Explicit routing and inspectable state rather than one opaque prompt | Rule-based routes; no autonomous planning |
 | FastAPI | Typed request/response validation and generated API documentation | Needs authentication, rate-control and operational hardening for public hosting |
-| Hash embedding default | Reproducible offline setup; no downloads or paid calls | Lexical matching misses paraphrases; optional semantic OpenAI adapter is not live-validated by default |
+| Hash embedding default | Normalized 768-dimensional lexical hashing; no downloads or paid calls | Lexical matching misses paraphrases; optional semantic OpenAI adapter is not live-validated by default |
 | Separate SQL and Chroma stores | Structured metadata and similarity search have different access patterns | Cross-store failure recovery needs stronger consistency guarantees |
 | Role-bound API keys | Simple and testable for a local synthetic demo | Not SSO; replace with OIDC in real deployments |
 | Evidence-first mock answers | Enables deterministic tests and distinguishes retrieval from generation | Not a generative model; phrase presence does not establish answer accuracy |

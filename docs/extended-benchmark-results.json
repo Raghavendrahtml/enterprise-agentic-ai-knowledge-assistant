@@ -4,16 +4,16 @@
     "chunks": 25,
     "multi_chunk_documents": 5,
     "questions": 40,
-    "source_hits_at_4": 36,
-    "source_hit_rate_at_4": 0.9,
-    "source_hit_rate_at_1": 0.875,
-    "source_mrr_at_4": 0.8812,
-    "expected_phrase_in_source_excerpt": 25,
-    "expected_phrase_in_mock_answer_and_excerpt": 22,
+    "source_hits_at_4": 39,
+    "source_hit_rate_at_4": 0.975,
+    "source_hit_rate_at_1": 0.975,
+    "source_mrr_at_4": 0.975,
+    "expected_phrase_in_source_excerpt": 28,
+    "expected_phrase_in_mock_answer_and_excerpt": 24,
     "role_filtered_queries": 80,
     "forbidden_citations": 0,
-    "median_local_http_ms": 19.45,
-    "p95_local_http_ms": 33.63,
+    "median_local_http_ms": 20.19,
+    "p95_local_http_ms": 31.1,
     "mode": "local TestClient; hash embeddings and deterministic mock responses",
     "note": "Synthetic benchmark; phrase checks do not measure general answer accuracy."
   },
@@ -21,9 +21,9 @@
     {
       "question": "How quickly must a severity-one alert be acknowledged?",
       "expected_source": "sample:incident_response.txt",
-      "rank": 1,
-      "excerpt_phrase_found": true,
-      "mock_answer_phrase_found": true
+      "rank": null,
+      "excerpt_phrase_found": false,
+      "mock_answer_phrase_found": false
     },
     {
       "question": "When should the incident owner schedule a post-incident review?",
@@ -35,22 +35,22 @@
     {
       "question": "How many remote days are allowed each week?",
       "expected_source": "sample:remote_work_policy.txt",
-      "rank": null,
-      "excerpt_phrase_found": false,
-      "mock_answer_phrase_found": false
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
     },
     {
       "question": "What are the core collaboration hours for remote work?",
       "expected_source": "sample:remote_work_policy.txt",
-      "rank": 4,
+      "rank": 1,
       "excerpt_phrase_found": true,
-      "mock_answer_phrase_found": false
+      "mock_answer_phrase_found": true
     },
     {
       "question": "Who can read restricted information?",
       "expected_source": "sample:security_policy.txt",
-      "rank": null,
-      "excerpt_phrase_found": false,
+      "rank": 1,
+      "excerpt_phrase_found": true,
       "mock_answer_phrase_found": false
     },
     {
@@ -175,9 +175,9 @@
     {
       "question": "Who approves removal of restricted records?",
       "expected_source": "sample:data_retention.txt",
-      "rank": null,
-      "excerpt_phrase_found": false,
-      "mock_answer_phrase_found": false
+      "rank": 1,
+      "excerpt_phrase_found": true,
+      "mock_answer_phrase_found": true
     },
     {
       "question": "What should the assistant do when retrieved evidence is insufficient?",
@@ -273,8 +273,8 @@
     {
       "question": "Which HTTP status indicates successful resource creation?",
       "expected_source": "benchmark:api_integration.txt",
-      "rank": null,
-      "excerpt_phrase_found": false,
+      "rank": 1,
+      "excerpt_phrase_found": true,
       "mock_answer_phrase_found": false
     },
     {

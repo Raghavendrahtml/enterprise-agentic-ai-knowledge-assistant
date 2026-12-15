@@ -13,13 +13,15 @@
 ## Verified locally (2026-12-15)
 
 - Ruff lint and formatting: passed. Dashboard JavaScript syntax check: passed.
-- Python application tests: **18 passed; 94% line coverage**.
-- Original benchmark: 8 documents, 16 queries, 100% Hit@4, MRR@4 0.906.
-- Extended benchmark: 12 documents, 25 chunks, 40 queries, 90% source Hit@4,
-  87.5% Hit@1, MRR@4 0.8812; zero forbidden citations across 80 role-scoped queries.
-- Evidence phrase appeared in source excerpts for 25/40 cases and in both mock
-  answers and source excerpts for 22/40 cases. Local median latency 19.45 ms;
-  p95 33.63 ms. See [docs/VALIDATION.md](docs/VALIDATION.md) for scope.
+- Python application tests: **19 passed; 94% line coverage**.
+- Original benchmark: 8 documents, 16 queries, 100% Hit@4 and Hit@1, MRR@4 1.000.
+- Extended benchmark: 12 documents, 25 chunks, 40 queries, 97.5% source Hit@4,
+  97.5% Hit@1, MRR@4 0.975; zero forbidden citations across 80 role-scoped queries.
+- Evidence phrase appeared in source excerpts for 28/40 cases and in both mock
+  answers and source excerpts for 24/40 cases. Local median latency 20.19 ms;
+  p95 31.10 ms. See [docs/VALIDATION.md](docs/VALIDATION.md) for scope.
+
+- Live HTTP smoke on local SQLite/ChromaDB: passed.
 
 The extended corpus is intentionally more challenging than the baseline. Its results
 are not calibrated model accuracy or proof of enterprise scalability.

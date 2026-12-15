@@ -42,9 +42,11 @@ run `python scripts/smoke_ui.py` against a fresh demo database.
 
 ## Version 2.1 validation and extended development benchmark
 
-Local lint and formatting checks passed. The expanded Python suite passed **18 tests**
-with **94% application line coverage**; the additional test verifies the OpenAI answer
-adapter's messages and citation context using a mocked client, not live inference.
+Local lint and formatting checks passed. The expanded Python suite passed **19 tests**
+with **94% application line coverage**; an additional test verifies the OpenAI answer
+adapter's messages and citation context using a mocked client, not live inference. A lexical normalization regression test
+checks related word forms, and the live local HTTP smoke passed health, ingestion,
+query/citation, upload, access, audit and refusal checks.
 
 The second corpus adds four longer fictional handbooks to the eight original documents.
 The actual FastAPI API is exercised through TestClient with isolated SQLite/ChromaDB
@@ -54,15 +56,20 @@ published in `benchmarks/extended_cases.json`; the corpus is publicly reproducib
 | Metric | Measured result |
 |---|---:|
 | Corpus | 12 documents, 25 chunks; 5 multi-chunk documents |
-| Source Hit@4 | 36/40 (90%) |
-| Source Hit@1 | 35/40 (87.5%) |
-| Source MRR@4 | 0.8812 |
-| Evidence phrase in expected source citation excerpt | 25/40 (62.5%) |
-| Evidence phrase in mock answer and source excerpt | 22/40 (55%) |
+| Source Hit@4 | 39/40 (97.5%) |
+| Source Hit@1 | 39/40 (97.5%) |
+| Source MRR@4 | 0.975 |
+| Evidence phrase in expected source citation excerpt | 28/40 (70%) |
+| Evidence phrase in mock answer and source excerpt | 24/40 (60%) |
 | Viewer or analyst filtered API questions | 80 |
 | Forbidden citations | 0 |
-| Median local request latency | 19.45 ms |
-| p95 local request latency | 33.63 ms |
+| Median local request latency | 20.19 ms |
+| p95 local request latency | 31.10 ms |
+
+The normalized 768-dimensional hash model also achieved 16/16 Hit@4 and Hit@1 on
+the original 16 questions. The earlier 384-dimensional hash baseline achieved 36/40
+source Hit@4 on the 40-case extended dataset; 39/40 after normalization compares the
+same development dataset and should not be treated as a held-out result.
 
 The exact-match phrase checks are strict literal evidence checks, not an answer-quality
 judge or a measure of semantic correctness. Latency includes local TestClient HTTP handling,

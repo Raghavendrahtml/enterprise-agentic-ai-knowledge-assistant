@@ -35,7 +35,7 @@ class Settings(BaseSettings):
 
     app_env: Literal["development", "test", "production"] = "development"
     app_users: dict[str, APIUser] = Field(default_factory=demo_users)
-    database_url: str = "sqlite:///./knowledge_assistant_v2.db"
+    database_url: str = "sqlite:///./knowledge_assistant_v21.db"
     chroma_path: Path = Path("./chroma_data")
     chroma_collection: str = "enterprise_knowledge"
 

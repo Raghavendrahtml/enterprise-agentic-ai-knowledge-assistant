@@ -47,3 +47,12 @@ def test_openai_config_reconstruction_uses_environment_key(monkeypatch) -> None:
     adapter = embeddings.OpenAIEmbeddingFunction.build_from_config({"model": "embedding-example"})
     assert seen == {"api_key": "test-secret", "model": "embedding-example"}
     assert adapter.get_config() == {"model": "embedding-example"}
+
+
+def test_lexical_normalization_connects_remote_and_remotely() -> None:
+    embedding = HashEmbeddingFunction()
+    query, match, unrelated = embedding(
+        ["How many remote days?", "Working remotely for three days", "Business travel receipts"]
+    )
+    assert cosine_similarity(query, match) > cosine_similarity(query, unrelated)
+    assert embedding.get_config()["dimensions"] == 768

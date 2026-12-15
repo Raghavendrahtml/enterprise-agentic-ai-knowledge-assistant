@@ -60,7 +60,7 @@ function resetChat() {
   const empty = create("div", undefined, "empty");
   empty.append(create("h3", "Find answers in your knowledge base"), create("p", "Ask about documents available to your role, then inspect the citations."));
   const suggestions = create("div", undefined, "suggestions");
-  for (const [label, question] of [["Remote work policy", "How many remote days are allowed?"], ["List sources", "What documents are available?"]]) {
+  for (const [label, question] of [["Remote work policy", "How many remote days are allowed each week?"], ["List sources", "What documents are available?"]]) {
     const button = create("button", label, "secondary");
     button.addEventListener("click", () => { empty.remove(); ask(question); });
     suggestions.append(button);
